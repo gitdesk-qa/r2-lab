@@ -1,0 +1,14 @@
+name: R2 slow 3 minutes
+on:
+  push:
+    branches: ["fixture/r2-slow3"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for i in 1 2 3 4 5 6; do echo "step $i of 6 (30 s each)"; sleep 30; done
+          echo "done after 3 minutes"
