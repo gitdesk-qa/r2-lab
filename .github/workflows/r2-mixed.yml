@@ -1,0 +1,17 @@
+name: R2 mixed
+on:
+  push:
+    branches: ["fixture/r2-mixed"]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "lint ok"
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "FAIL src/refund.test.js: expected 10.01 but got 10.00"
+          exit 1
