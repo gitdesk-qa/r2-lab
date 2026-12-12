@@ -1,0 +1,25 @@
+name: X6R2 checks
+on:
+  push:
+    branches: ["fixture/x6r2-github"]
+  pull_request:
+    branches: ["fixture/x6r2-base-github"]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "lint ok"
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "attempt $GITHUB_RUN_ATTEMPT"
+          if [ "$GITHUB_RUN_ATTEMPT" = "1" ]; then echo "FAIL calc.test: add(1, 2) expected 3 but got -1"; exit 1; fi
+          echo "tests ok on a rerun"
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for i in 1 2 3 4; do echo "step $i of 4 (20 s each)"; sleep 20; done
